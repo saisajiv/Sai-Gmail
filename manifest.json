@@ -1,6 +1,6 @@
 {
   "background_color": "#000000",
-  "description": "Gmail, Outlook, iCloud Mail and more \u2014 one tap.",
+  "description": "Gmail, Outlook, iCloud Mail and more \u2014 profiles, one tap.",
   "display": "standalone",
   "icons": [
     {
@@ -25,6 +25,6 @@
   "name": "Mail",
   "scope": "/Sai-Gmail/",
   "short_name": "Mail",
-  "start_url": "/Sai-Gmail/?v=3&choose=1",
+  "start_url": "/Sai-Gmail/?v=4&choose=1",
   "theme_color": "#000000"
 }
