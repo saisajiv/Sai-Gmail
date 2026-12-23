@@ -3,48 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sai-Gmail — Open Gmail</title>
-<meta name="description" content="Tap to open Gmail.">
+<title>Mail — All Your Mail</title>
+<meta name="description" content="Gmail, Outlook, iCloud Mail and more — one tap.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sai-Gmail">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="Sai-Gmail — Open Gmail">
-<meta property="og:description" content="Tap to open Gmail.">
+<meta name="apple-mobile-web-app-title" content="Mail">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Mail — All Your Mail">
+<meta property="og:description" content="Gmail, Outlook, iCloud Mail and more — one tap.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saisajiv.github.io/Sai-Gmail/">
 <meta property="og:image" content="https://saisajiv.github.io/Sai-Gmail/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sai-Gmail — Open Gmail">
-<meta name="twitter:description" content="Tap to open Gmail.">
+<meta name="twitter:title" content="Mail — All Your Mail">
+<meta name="twitter:description" content="Gmail, Outlook, iCloud Mail and more — one tap.">
 <meta name="twitter:image" content="https://saisajiv.github.io/Sai-Gmail/logo.png">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:#f8f9fc;color:#202124;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px;text-align:center}
-.card{background:#fff;border:1px solid #e8eaef;border-radius:28px;box-shadow:0 18px 50px rgba(60,64,67,.14);padding:40px 34px;max-width:380px;width:100%}
-img{width:112px;height:112px;border-radius:26px;box-shadow:0 8px 24px rgba(60,64,67,.16)}
-h1{font-size:28px;margin:20px 0 6px;letter-spacing:-.02em}
-p{color:#5f6368;margin:0 0 24px;font-size:16px}
-a.btn{display:block;background:#1a73e8;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 20px;border-radius:999px}
-a.btn:active{transform:scale(.98)}
-.spinner{width:26px;height:26px;margin:22px auto 0;border-radius:50%;border:3px solid #e8eaef;border-top-color:#ea4335;border-right-color:#fbbc04;border-bottom-color:#34a853;border-left-color:#4285f4;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-color-scheme:dark){body{background:#131314;color:#e3e3e3}.card{background:#1e1f20;border-color:#333537}p{color:#c4c7c5}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f2f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#e3e3e8;--accent:#7c3aed}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#fff;--muted:#98989f;--line:#2c2c2e}}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+header{display:flex;align-items:center;gap:14px;margin:8px 2px 18px}
+header img{width:58px;height:58px;border-radius:15px}
+h1{font-size:30px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:15px;margin-top:2px}
+.gear{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--text);font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.search{width:100%;border:0;border-radius:14px;padding:13px 16px;font-size:17px;background:var(--card);color:var(--text);outline:none;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px}
+.tile{background:none;border:0;color:var(--text);cursor:pointer;padding:0;font:inherit;text-align:center}
+.tile:active .icon{transform:scale(.92)}
+.icon{width:66px;height:66px;margin:0 auto 7px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .12s;position:relative}
+.tile .name{font-size:13px;font-weight:600;line-height:1.2}
+.star{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#ffcc00;color:#111;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;line-height:1.5}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px;max-height:88dvh;overflow:auto}
+.panel h2{margin:0 0 4px;font-size:22px}.panel p{color:var(--muted);margin:0 0 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+select{font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);max-width:55%}
+.switch{width:54px;height:32px;border-radius:999px;background:#c7c7cc;border:0;position:relative;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch.on{background:#34c759}.switch.on::after{left:24px}
+.done{width:100%;border:0;border-radius:999px;padding:15px;font-size:17px;font-weight:700;background:var(--accent);color:#fff;margin-top:16px;cursor:pointer}
+.splash{position:fixed;inset:0;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:30;text-align:center;padding:24px}
+.splash.open{display:flex}
+.splash img{width:104px;height:104px;border-radius:26px}
+.splash h2{margin:6px 0 0;font-size:26px}.splash p{color:#c4b5fd;margin:0}
+.splash button{border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:700;background:#7c3aed;color:#fff;cursor:pointer}
+.bar{width:180px;height:5px;border-radius:99px;background:#2c2c2e;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#a855f7}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+@media(max-width:380px){.icon{width:60px;height:60px}.grid{gap:20px 6px}}
 </style>
-<script>
-  window.location.replace("https://mail.google.com/");
-</script>
 </head>
 <body>
-<main class="card">
-  <img src="icon-512.png" alt="Sai-Gmail icon">
-  <h1>Opening Gmail…</h1>
-  <p>If it doesn't open by itself, tap the button.</p>
-  <a class="btn" href="https://mail.google.com/">Open Gmail</a>
-  <div class="spinner" aria-hidden="true"></div>
-</main>
+<div class="wrap">
+  <header>
+    <img src="icon-512.png" alt="Mail icon">
+    <div><h1>Mail</h1><div class="sub">All your mail, one tap</div></div>
+    <button class="gear" id="gear" aria-label="Settings">⚙️</button>
+  </header>
+  <input class="search" id="search" type="search" placeholder="Search mail apps" aria-label="Search mail apps">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No mail app found.</div>
+  <p class="note">⭐ = your default mail.<br>Add to Home Screen works only from Safari: Share → Add to Home Screen.</p>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="panel">
+    <h2>Settings</h2>
+    <p>Pick your main mail. Turn on auto-open and this app jumps straight to it.</p>
+    <div class="row"><div><b>Default mail</b><div class="sub">Suggested: Gmail</div></div><select id="defSel"></select></div>
+    <div class="row"><div><b>Open my mail automatically</b><div class="sub">Skip this screen on launch</div></div><button class="switch" id="autoSw" aria-label="Toggle auto-open"></button></div>
+    <button class="done" id="done">Done</button>
+  </div>
+</div>
+
+<div class="splash" id="splash">
+  <img src="icon-512.png" alt="">
+  <h2 id="splashTitle">Opening Gmail…</h2>
+  <p>Tap below to choose a different mail instead</p>
+  <div class="bar"><i id="barFill"></i></div>
+  <button id="cancelBtn">Choose mail instead</button>
+</div>
+
+<script>
+const PROVIDERS=[
+ {id:"gmail",name:"Gmail",url:"https://mail.google.com/",letter:"M",bg:"linear-gradient(135deg,#ea4335,#fbbc04 55%,#34a853)"},
+ {id:"outlook",name:"Outlook",url:"https://outlook.live.com/mail/",letter:"O",bg:"linear-gradient(135deg,#0a64c8,#28a8ea)"},
+ {id:"icloud",name:"iCloud Mail",url:"https://www.icloud.com/mail/",letter:"✉",bg:"linear-gradient(135deg,#3aa0ff,#7d5cff)"},
+ {id:"saimail",name:"Sai-Mail",url:"https://saisajiv.github.io/Sai-Mail/",letter:"S",bg:"linear-gradient(135deg,#7c3aed,#111)"},
+ {id:"yahoo",name:"Yahoo Mail",url:"https://mail.yahoo.com/",letter:"Y!",bg:"linear-gradient(135deg,#6001d2,#a100ff)"},
+ {id:"proton",name:"Proton Mail",url:"https://mail.proton.me/",letter:"P",bg:"linear-gradient(135deg,#6d4aff,#1b1340)"},
+ {id:"zoho",name:"Zoho Mail",url:"https://mail.zoho.com/",letter:"Z",bg:"linear-gradient(135deg,#e42527,#f9b21d 60%,#2ea44f)"},
+ {id:"aol",name:"AOL Mail",url:"https://mail.aol.com/",letter:"aol",bg:"linear-gradient(135deg,#00c4cc,#0057ff)"},
+ {id:"yandex",name:"Yandex Mail",url:"https://mail.yandex.com/",letter:"Я",bg:"linear-gradient(135deg,#ff3b30,#ff9500)"},
+ {id:"gmx",name:"GMX",url:"https://www.gmx.com/",letter:"gmx",bg:"linear-gradient(135deg,#1c449b,#00a3e0)"},
+ {id:"fastmail",name:"Fastmail",url:"https://app.fastmail.com/",letter:"F",bg:"linear-gradient(135deg,#0067b9,#00b2a9)"},
+ {id:"tuta",name:"Tuta",url:"https://app.tuta.com/",letter:"T",bg:"linear-gradient(135deg,#850122,#e01e37)"},
+ {id:"rediff",name:"Rediffmail",url:"https://mail.rediff.com/",letter:"R",bg:"linear-gradient(135deg,#d71920,#ff7a00)"}
+];
+const $=id=>document.getElementById(id);
+const store={
+ get def(){return localStorage.getItem("mailLauncher.default")||"gmail"},
+ set def(v){localStorage.setItem("mailLauncher.default",v)},
+ get auto(){return localStorage.getItem("mailLauncher.auto")==="1"},
+ set auto(v){localStorage.setItem("mailLauncher.auto",v?"1":"0")}
+};
+const byId=id=>PROVIDERS.find(p=>p.id===id)||PROVIDERS[0];
+function render(filter=""){
+ const grid=$("grid");grid.innerHTML="";
+ const list=PROVIDERS.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+ list.forEach(p=>{
+  const b=document.createElement("button");b.className="tile";
+  b.innerHTML='<div class="icon" style="background:'+p.bg+'">'+p.letter+(p.id===store.def?'<span class="star">★</span>':'')+'</div><div class="name">'+p.name+'</div>';
+  b.onclick=()=>{location.href=p.url};
+  grid.appendChild(b);
+ });
+ $("empty").style.display=list.length?"none":"block";
+}
+function fillSettings(){
+ const sel=$("defSel");sel.innerHTML="";
+ PROVIDERS.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;sel.appendChild(o)});
+ sel.value=store.def;
+ $("autoSw").classList.toggle("on",store.auto);
+}
+$("search").addEventListener("input",e=>render(e.target.value));
+$("gear").onclick=()=>{fillSettings();$("sheet").classList.add("open")};
+$("done").onclick=()=>$("sheet").classList.remove("open");
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").classList.remove("open")});
+$("defSel").addEventListener("change",e=>{store.def=e.target.value;render($("search").value)});
+$("autoSw").onclick=()=>{store.auto=!store.auto;$("autoSw").classList.toggle("on",store.auto)};
+render();
+if(store.auto && !new URLSearchParams(location.search).has("choose")){
+ const p=byId(store.def);
+ $("splashTitle").textContent="Opening "+p.name+"…";
+ $("splash").classList.add("open");
+ const fill=$("barFill");fill.style.transition="width 1.2s linear";requestAnimationFrame(()=>fill.style.width="100%");
+ const t=setTimeout(()=>location.replace(p.url),1200);
+ $("cancelBtn").onclick=()=>{clearTimeout(t);$("splash").classList.remove("open")};
+}
+</script>
 </body>
 </html>
